@@ -1,0 +1,31 @@
+//@ts-nocheck
+"use server"
+
+import { cookies } from "next/headers";
+import prismaClient from "./services/prisma";
+
+export async function getUserFromCookies(){
+      const usercookies=await cookies()
+    const email=usercookies.get('token')?.value;
+    // const token=usercookies.get('token')?.value
+
+    // if(!email){
+    //     return null
+    // }
+    // if(!token)  return null;
+
+      const user=await prismaClient.user.findUnique({
+        where:{
+         email:email,
+        },
+        omit:{
+            password:true
+        }
+    })
+
+    if(!user){
+        return null
+    }
+
+    return user
+}

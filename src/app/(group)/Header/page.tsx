@@ -1,0 +1,72 @@
+// @ts-nocheck
+"use client"
+import { getUserFromCookies } from '@/helper';
+import { useRouter } from 'next/navigation';
+import React, { useContext, useEffect, useState } from 'react';
+import { UserContext } from '../layout';
+
+const Header = () => {
+  const [input,setInput]=useState("")
+  const [suggestion,setSuggestion]=useState([])
+  const router=useRouter()
+    
+   const {user,setUser}=useContext(UserContext)
+
+  useEffect(()=>{
+     async function getSuggestion(){
+      const res=await fetch("http://localhost:3000/api/search/suggestion?query="+input)
+      const data=await res.json()
+
+      if(data.success){
+        setSuggestion(data.suggestion)
+      }
+    }
+    if(input){
+      getSuggestion()
+    }
+    else{
+      setSuggestion([])
+    }
+
+  },[input])
+
+     function handlelogin(){
+
+      router.push("/login")
+     }
+
+     function handleAddJob(){
+      
+      router.push("/add-job")
+     }
+
+     function handleCompany(){
+      router.push('/addCompany')
+     }
+
+  return (
+    <div className="bg-blue-600 h-20 w-full ">
+      <div className="flex items-center justify-between max-w-6xl mx-auto h-full px-6">
+        <form action="/search" className="flex items-center">
+          <input
+            type="text"
+            name="query"
+            value={input}
+            onChange={(e)=>{setInput(e.target.value)}}
+            placeholder="Search jobs here..."
+            className="border border-gray-300 rounded-md px-4 py-2  focus:ring-2 focus:ring-blue-300 transition"
+          />
+        </form>
+
+
+        <button onClick={handlelogin} className="bg-white text-blue-600 font-semibold px-5 py-2 pointer rounded-md hover:bg-blue-100 transition">
+          Login
+        </button>
+          {user?.role=="Businessman"?<button onClick={handleAddJob} className='bg-green-500 pointer rounded px-3 py-1 '> Add JOb </button>:""}
+          <button onClick={handleCompany} className=' px-3 py-2 rounded bg-red-500'>add company</button>
+      </div>
+    </div>
+  );
+};
+
+export default Header;
