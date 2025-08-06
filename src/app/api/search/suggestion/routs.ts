@@ -16,7 +16,7 @@ export async function GET(req){
        
     try{
 
-        const sugg=await prismaClient.job.findMany({
+        const sugg=await prismaclient.openings.findMany({
             where:{
                 title:{
                     contains:query,

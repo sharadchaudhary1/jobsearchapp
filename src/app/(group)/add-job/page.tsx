@@ -1,8 +1,14 @@
 //@ts-nocheck
 "use client"
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
+import { UserContext } from '../layout';
+import { useRouter } from 'next/navigation';
 
 export default function AddJobPage() {
+  const {user}=useContext(UserContext)
+  const router=useRouter()
+
+  
     const [jobTitle , setJobTitle] = useState("");
     const [jobDescription , setJobDescription] = useState("");
     const [jobLocation, setJobLocation] = useState("")
@@ -24,6 +30,7 @@ export default function AddJobPage() {
             job_type: jobCategory,
             employment_type: jobType,
             location : jobLocation,
+            company_id: user.company.id
 
         }
         // console.log(data)
@@ -31,6 +38,15 @@ export default function AddJobPage() {
             method : "POST",
             body : JSON.stringify(data)
         })
+        const savedjob=await res.json()
+        if(savedjob.success){
+          alert("job saved successfully in openings")
+          router.push('/')
+
+        }
+        else{
+          alert("job not saved in openings due to some error")
+        }
     }
 
     return(
@@ -68,9 +84,10 @@ export default function AddJobPage() {
       />
 
       <select
-        name="job_type"
+          name="job_type"
         value={jobType}
         onChange={(e)=>{setJobType(e.target.value)}}
+        
         className="w-full p-2 border border-gray-300 rounded"
         required
       >
@@ -80,7 +97,7 @@ export default function AddJobPage() {
       </select>
 
       <select
-        name="employment_type"
+       name="employment_type"
         value={jobCategory}
         onChange={(e)=>{setJobCategory(e.target.value)}}
         className="w-full p-2 border border-gray-300 rounded"

@@ -37,18 +37,20 @@ export  async function GET(req){
     }
 
 
-    const userId=user.id
+    // const userId=user.id
 
-    const company=await prismaClient.company.findUnique({
-        where:{
-            ownerId:userId,
-        }
-    })
+    // const company=await prismaClient.company.findUnique({
+    //     where:{
+    //         ownerId:userId,
+    //     }
+    // })
 
-    const data={
-        ...user,
-        company
-    }
+    // const data={
+    //     ...user,
+    //     company
+    // }
+
+    const data=user
             
 
       

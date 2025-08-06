@@ -1,4 +1,4 @@
-
+//@ts-nocheck
 "use client";
 
 import AddData from "./action";
@@ -11,6 +11,13 @@ export default function AddDataButton() {
 
   const handleClick = async () => {
     const result = await AddData();
+    const data=await result.json()
+      
+    if(data.success){
+      alert("data added successfully")
+    } else{
+      alert("error")
+    }
 
    
   };

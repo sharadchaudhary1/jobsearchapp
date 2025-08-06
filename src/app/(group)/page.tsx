@@ -6,7 +6,16 @@ import prismaClient from "@/services/prisma";
   
 export default async function Home() {
 
-  const Result=await prismaClient.job.findMany();
+  const Jobs=await prismaClient.openings.findMany({
+    include:{
+      // company:true,
+      company:{
+        include:{
+          owner:true,
+        }
+      }
+    }
+  });
 
 
 
@@ -14,7 +23,7 @@ export default async function Home() {
     <div>
   
        
-       <JobCard result={Result} />
+       <JobCard jobs={Jobs} />
 
     </div>
   );

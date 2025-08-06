@@ -18,6 +18,9 @@ export async function getUserFromCookies(){
         where:{
          email:email,
         },
+        include:{
+              company:true,
+        },
         omit:{
             password:true
         }

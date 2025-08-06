@@ -10,6 +10,7 @@ import React, { useState } from 'react'
 const signup = () => {
     const [email,setEmail]=useState("")
     const [password,setPassword]=useState("")
+    const [role,setRole]=useState("")
 
     
     async function handleSignUp(e){
@@ -20,15 +21,16 @@ const signup = () => {
             body:JSON.stringify({
                 email,
                 password,
+                role,
             })
         })
-        const data = await res.json()
-        if(data.success){
-            alert("authorized user ")
-        }
-        else{
-            alert("unauthorized")
-        }
+        // const data = await res.json()
+        // if(data.success){
+        //     alert(" user added successful ")
+        // }
+        // else{
+        //     alert("user will not registered")
+        // }
      
     }
 
@@ -36,8 +38,8 @@ const signup = () => {
     <div className="flex justify-center items-center min-h-screen bg-slate-700">
 
         
-      <form onSubmit={handleSignUp} className="bg-white shadow-lg rounded-lg p-8 w-full max-w-sm space-y-6">
-        <h2 className="text-2xl font-bold text-center text-gray-800">Login</h2>
+      <form onSubmit={handleSignUp} className="bg-gray-500 shadow-lg rounded-lg p-8 w-full max-w-sm space-y-6">
+        <h2 className="text-2xl font-bold text-center text-gray-800">Signup</h2>
         <input 
           type="email"
           name='email'
@@ -55,10 +57,14 @@ const signup = () => {
           placeholder="Enter your password"
           className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
-
+                 
+                 <select className='border'  value={role} onChange={(e)=>setRole(e.target.value)}>
+                    <option value="jobseeker">jobseeker </option>
+                    <option value="Businessman">Businessman</option>
+                 </select>
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition"
+          className="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition"
         >
         Signup
         </button>
@@ -74,4 +80,4 @@ const signup = () => {
   )
 }
 
-export default signup
+export default signup;

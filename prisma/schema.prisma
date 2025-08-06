@@ -14,29 +14,69 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
-model job{
-  id String @id @default(auto()) @map("_id") @db.ObjectId
-  title String
-  description String
-  location String
-  salary Int
+model job {
+  id               String @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  description      String
+  location         String
+  salary           Int
   employement_type String @default("fulltime")
-  job_type String @default("on-site")
+  job_type         String @default("on-site")
 }
 
-model user{
-  id String @id @default(auto()) @map("_id") @db.ObjectId
-  email String @unique
-  password String
-  role String
+model user {
+  id          String        @id @default(auto()) @map("_id") @db.ObjectId
+  email       String        @unique
+  password    String
+  role        String?
+  company     company?
+  review      review[]
+  resume      resume?
+  application application[]
 }
 
+model company {
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String
+  ownerId     String     @unique @db.ObjectId
+  owner       user       @relation(fields: [ownerId], references: [id])
+  jobs        openings[]
+}
 
-model company{
+model openings {
+  id               String  @id @default(auto()) @map("_id") @db.ObjectId
+  title            String
+  description      String
+  location        String
+  salary           Int
+  employment_type String  @default("fulltime")
+  job_type         String  @default("on-site")
+  company_id       String  @db.ObjectId
+  company          company @relation(fields: [company_id], references: [id])
+}
+
+model review {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  content String
+  user_id String @db.ObjectId
+  user    user   @relation(fields: [user_id], references: [id])
+}
+
+model resume {
+  id             String @id @default(auto()) @map("_id") @db.ObjectId
+  quaalification String
+  education      String
+  cgpa           String
+  graduationyear String
+  ownerId        String @unique @db.ObjectId
+  owner          user   @relation(fields: [ownerId], references: [id])
+}
+
+model application {
   id String @id @default(auto()) @map("_id") @db.ObjectId
-  name String
-  description String 
-  ownerId String @unique
 
+  user_id String @db.ObjectId
+  user    user   @relation(fields: [user_id], references: [id])
+  job_id  String
 }

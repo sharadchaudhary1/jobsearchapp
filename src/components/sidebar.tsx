@@ -7,33 +7,30 @@ import {Button, Card, RadioGroup, Slider, Text } from "@radix-ui/themes";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
-// import { Button } from "@/components/ui/button";
-// import { RadioGroup, RadioGroupItem } from "@radix-ui/react-radio-group";
-// import { Label } from "@/components/ui/label";
-// import { Slider } from "@/components/ui/slider";
+
 import { MapPin, Clock, IndianRupee, Filter } from "lucide-react";
-// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 
 export default function SideBar() {
   const searchParams = useSearchParams();
-  // const jt = searchParams.get("jt");
-  // const et = searchParams.get("et");
+  const jt = searchParams.get("jt");
+  const et = searchParams.get("et");
   const query = searchParams.get("query");
   const ms = searchParams.get("ms");
 
   const router = useRouter();
 
-  // const [jobType, setJobType] = useState(jt || 'remote');
-  const [jobType, setJobType] = useState('remote');
+  const [jobType, setJobType] = useState(jt || 'remote');
+  // const [jobType, setJobType] = useState('');
 
-  // const [employmentType, setEmploymentType] = useState(et || "fulltime");
-  const [employmentType, setEmploymentType] = useState("fulltime");
+  const [employmentType, setEmploymentType] = useState(et || "fulltime");
+  // const [employmentType, setEmploymentType] = useState("");
 
-  const [minSalary, setMinSalary] = useState(ms || "100000");
+  const [minSalary, setMinSalary] = useState(ms||"1000" );
 
   function handleSubmit(){
-    // const url = "/search?q=${q}&jt=${jobType}&et=${employmentType}&ms=${minSalary};
-    const url = `/search?query=${query}&ms=${minSalary}`;
+    const url = `/search?query=${query}&jt=${jobType}&et=${employmentType}&ms=${minSalary}`
+    // const url = `/search?query=${query}&ms=${minSalary}`;
     
     router.push(url)
   }

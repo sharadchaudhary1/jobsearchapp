@@ -17,4 +17,4 @@ const Details = ({id}) => {
   )
 }
 
-export default Details
+export default Details;

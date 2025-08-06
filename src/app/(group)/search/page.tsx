@@ -5,35 +5,21 @@ import Link from 'next/link';
 import prismaClient from '@/services/prisma';
 
 const Search = async ({ searchParams }) => {
-  let query = searchParams.query||'';
-  // const jt=searchParams.jt ||'remote';
-  //  const et=searchParams.et ||'fulltime';
+  const query = searchParams.query||'';
+  const jt=searchParams.jt ;
+   const et=searchParams.et ;
     const ms=searchParams.ms ? Number.parseInt(searchParams.ms):0
+
     // const page=searchParams.page || 1;
 
-  // const searchjob = Result.filter((job) =>
-  //   job.job_title.toLowerCase().includes(query.toLowerCase())
-  // );
+ 
 
-  // const searchjob=await prismaClient.job.findMany({
-  //   where:{
-  //     title:{
-  //       contains:query,
-  //     mode:"insensitive"
-  //   },                                   //server side
-   
-  //    salary:{
-  //     gte:ms
-  //    }
-
-  // }
-  // })
   
 
-    const res = await fetch(`http://localhost:3000/api/search?query=${query}&ms=${ms}`);
+    const res = await fetch(`http://localhost:3000/api/search?query=${query}&ms=${ms}&jt=${jt}&et=${et}`);
     const data = await res.json();
     const searchjob = data.data;
-
+  
 
  
   return (
