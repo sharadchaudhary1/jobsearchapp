@@ -84,27 +84,27 @@ export default function AddJobPage() {
       />
 
       <select
-          name="job_type"
-        value={jobType}
-        onChange={(e)=>{setJobType(e.target.value)}}
+          name="employement_type"
+        value={jobCategory}
+        onChange={(e)=>{setJobCategory(e.target.value)}}
         
         className="w-full p-2 border border-gray-300 rounded"
         required
       >
-        <option value="">Select Job Type</option>
-        <option value="Full-time">Full-time</option>
+        <option value="">Select Employment Type</option>
+        <option value="fulltime">fulltime</option>
         <option value="Part-time">Part-time</option>
       </select>
 
       <select
-       name="employment_type"
-        value={jobCategory}
-        onChange={(e)=>{setJobCategory(e.target.value)}}
+       name="job_type"
+        value={jobType}
+        onChange={(e)=>{setJobType(e.target.value)}}
         className="w-full p-2 border border-gray-300 rounded"
         required
       >
-        <option value="">Select Employment Type</option>
-        <option value="on-site">on site</option>
+        <option value="">Select job Type Type</option>
+        <option value="on-site">on-site</option>
         <option value="remote">remote</option>
       </select>
 

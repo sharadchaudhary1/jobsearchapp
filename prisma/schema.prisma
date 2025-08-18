@@ -45,15 +45,16 @@ model company {
 }
 
 model openings {
-  id               String  @id @default(auto()) @map("_id") @db.ObjectId
-  title            String
-  description      String
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  title           String
+  description     String
   location        String
-  salary           Int
-  employment_type String  @default("fulltime")
-  job_type         String  @default("on-site")
-  company_id       String  @db.ObjectId
-  company          company @relation(fields: [company_id], references: [id])
+  salary          Int
+  employment_type String        @default("fulltime")
+  job_type        String        @default("on-site")
+  company_id      String        @db.ObjectId
+  company         company       @relation(fields: [company_id], references: [id])
+  application     application[]
 }
 
 model review {
@@ -76,7 +77,8 @@ model resume {
 model application {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  user_id String @db.ObjectId
-  user    user   @relation(fields: [user_id], references: [id])
-  job_id  String
+  user_id String   @db.ObjectId
+  user    user     @relation(fields: [user_id], references: [id])
+  job_id  String   @db.ObjectId
+  job     openings @relation(fields: [job_id], references: [id])
 }

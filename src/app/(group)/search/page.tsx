@@ -17,13 +17,14 @@ const Search = async ({ searchParams }) => {
   
 
     const res = await fetch(`http://localhost:3000/api/search?query=${query}&ms=${ms}&jt=${jt}&et=${et}`);
+  //  const res = await fetch(`http://localhost:3000/api/search?query=${query}&ms=${ms}&jt=${jt}`)
     const data = await res.json();
     const searchjob = data.data;
   
 
  
   return (
-  <div className="flex gap-4 p-6 bg-gray-50  min-h-screen">
+  <div className="flex gap-4 p-6 bg-gray-50 h-100 ">
   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
 
     {searchjob.map((job, index) => (

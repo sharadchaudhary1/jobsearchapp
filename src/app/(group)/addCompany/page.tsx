@@ -1,5 +1,6 @@
 //@ts-nocheck
 "use client"
+import { redirect } from 'next/navigation'
 import React, { useState } from 'react'
 
 const AddCompany = () => {
@@ -24,6 +25,7 @@ const AddCompany = () => {
 
     if(data.success){
       alert("company created successfully")
+      redirect('/')
     }
     else{
       alert("company is not created ")

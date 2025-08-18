@@ -12,6 +12,7 @@ export default  function Layout({ children }) {
     async function getUser() {
       const res = await fetch("/api/currentUser");
       const data = await res.json();
+      
      
       if (data.success) {
         // setUser(data.user);
@@ -20,6 +21,7 @@ export default  function Layout({ children }) {
     }
     getUser();
   },[]);
+
 
   return (
     <div>

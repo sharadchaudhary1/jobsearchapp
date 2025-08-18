@@ -27,38 +27,45 @@ export  async function GET(req){
 
     // })
 
+try{
+
     const user=await getUserFromCookies();
-    
-    if(!user){
-        return NextResponse.json({
-            success:false,
-            message:"the user is not fetch from cookies"
-        })
-    }
 
 
-    // const userId=user.id
-
-    // const company=await prismaClient.company.findUnique({
-    //     where:{
-    //         ownerId:userId,
-    //     }
-    // })
-
-    // const data={
-    //     ...user,
-    //     company
-    // }
-
-    const data=user
-            
-
-      
+if(!user){
     return NextResponse.json({
-        success:true,
-        // user:user,
-           user:data,
+     
+        success:false,
+        message:"the user is not authenticated"
     })
+
+
+}
+// const userId=user.id
+
+// const company=await prismaClient.company.findUnique({
+//     where:{
+//         ownerId:userId,
+//     }
+// })
+
+// const data={
+//     ...user,
+//     company
+// }
+
+
+        
+
+  
+return NextResponse.json({
+    success:true,
+    // user:user,
+       user:user,
+})
+}catch(err){
+    console.log(err.message)
+}
 
 
 

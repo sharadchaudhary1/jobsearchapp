@@ -12,7 +12,8 @@ const Details = ({id}) => {
 
   return (
     <div>
-        <button onClick={viewdetails} className='bg-red-400 px-3 py-2 rounded'>Details</button>
+        <button onClick={viewdetails} 
+        className="inline-block bg-blue-700 text-white text-sm px-4 py-2 rounded-xl font-semibold shadow-sm hover:bg-blue-800 transition">Details</button>
     </div>
   )
 }

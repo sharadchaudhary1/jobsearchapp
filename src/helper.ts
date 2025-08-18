@@ -24,6 +24,16 @@ export async function getUserFromCookies(){
         omit:{
             password:true
         }
+
+  //       select: {
+  //   id: true,
+  //   email: true,
+  //   role: true,
+  //   company: true,
+  //   review: true,
+  //   resume: true,
+  //   application: true,
+  // }
     })
 
     if(!user){

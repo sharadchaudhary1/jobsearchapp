@@ -15,6 +15,7 @@ export async function GET(req,{params}){
           },
           include:{
               owner:true,
+              jobs:true
           }
        })
   
@@ -33,36 +34,50 @@ export async function GET(req,{params}){
    }
 }
 
-export async function POST(req,{params}){
+
+
+export async function DELETE(req,{params}){
      
-    const{id}=params
-   const user=await getUserFromCookies()
+    const {id}=params
+ 
     
-   const company=await prismaClient.company.findUnique({
-    where:{
-            id :id
-    },
-    include:{
-        owner:true,
-        jobs:true,
-    }
-   })
-     if(user?.company?.id===id){
+//    const company=await prismaClient.company.findUnique({
+//     where:{
+//             id :id
+//     },
+//     include:{
+//         company:true,
+//         jobs:true
+//     }
+   
+//    })
+     
+        await prismaClient.openings.deleteMany({ where: { company_id: id } });
 
-         const res=await prismaClient.company.delete({
-             where:{
-                 id:id,
-             }
-         })
-         return NextResponse.json({
-               success:true,
-               message:"Delaetd successfully"  
 
-         })
-     }
-      return NextResponse.json({
-        success:false,
-        message:"something wrong while delete company"
-      })
+    try{
+    
+          const res=await prismaClient.company.delete({
+              where:{
+                  id:id,
+              }
+          })    
+            console.log(res)
+          return NextResponse.json({
+                success:true,
+                message:"Delaetd successfully"  
+    
+          })
+        
+      }
+      catch(err){
+           console.log(err.message)
+          return NextResponse.json({
+            success:false,
+            message:"something wrong while delete company"
+          })
+      }
+
+   
 
 }

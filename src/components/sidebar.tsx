@@ -3,12 +3,10 @@
 
 
 "use client";
-import {Button, Card, RadioGroup, Slider, Text } from "@radix-ui/themes";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
 
-import { MapPin, Clock, IndianRupee, Filter } from "lucide-react";
+import { Clock, Filter, IndianRupee, MapPin } from "lucide-react";
 
 
 export default function SideBar() {
@@ -26,7 +24,7 @@ export default function SideBar() {
   const [employmentType, setEmploymentType] = useState(et || "fulltime");
   // const [employmentType, setEmploymentType] = useState("");
 
-  const [minSalary, setMinSalary] = useState(ms||"1000" );
+  const [minSalary, setMinSalary] = useState(ms||"100" );
 
   function handleSubmit(){
     const url = `/search?query=${query}&jt=${jobType}&et=${employmentType}&ms=${minSalary}`
@@ -56,7 +54,7 @@ export default function SideBar() {
         
         <div className="space-y-3">
           {[
-            { value: "Remote", label: "Remote", desc: "Work from anywhere" },
+            { value: "remote", label: "remote", desc: "Work from anywhere" },
             { value: "On-site", label: "On-site", desc: "Office-based work" },
             { value: "Hybrid", label: "Hybrid", desc: "Mix of remote & office" }
           ].map((option) => (
@@ -93,8 +91,8 @@ export default function SideBar() {
         
         <div className="space-y-3">
           {[
-            { value: "full-time", label: "Full-time", desc: "40+ hours/week" },
-            { value: "part-time", label: "Part-time", desc: "Less than 40 hrs/week" },
+            { value: "fulltime", label: "fulltime", desc: "40+ hours/week" },
+            { value: "Part-time", label: "Part-time", desc: "Less than 40 hrs/week" },
             { value: "contractor", label: "Contractor", desc: "Project-based work" }
           ].map((option) => (
             <div key={option.value} className="flex items-start space-x-3">

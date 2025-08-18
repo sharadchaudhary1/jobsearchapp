@@ -5,7 +5,7 @@ import prismaClient from "@/services/prisma"
 import { NextResponse } from "next/server"
 
 export async function GET(req,{params}){
-   const jobid=params
+   const {id}= await params
 
    const user=await getUserFromCookies()
   if(!user){
@@ -14,9 +14,10 @@ export async function GET(req,{params}){
         message:"user is not authenticated"
     })
   }
+  console.log(user,id)
    const applicationToSave={
     user_id:user.id,
-    job_id:jobid
+    job_id:id
    }
      
    try{
@@ -29,6 +30,7 @@ export async function GET(req,{params}){
     })
    }
    catch(err){
+    console.log(err.message)
     return NextResponse.json({
         success:false,
         data:{
@@ -37,4 +39,29 @@ export async function GET(req,{params}){
     })
    }
 
+}
+
+export async function DELETE(req,{params}){
+    const {id}=await params
+    const user=await getUserFromCookies()
+  
+    try{
+
+        const application=await prismaClient.application.deleteMany({
+            where:{
+                job_id:id,
+                user_id:user?.id,
+            }
+        })
+        return NextResponse.json({
+            success:true,
+            data:"application deleted "
+        })
+    }
+    catch(err){
+        return NextResponse.json({
+            success:false,
+            data:"application not deleted"
+        })
+    }
 }

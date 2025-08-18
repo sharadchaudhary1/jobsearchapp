@@ -1,14 +1,40 @@
  //@ts-nocheck
 
-import EditDeleteJob from '@/components/edit-delete'
-import React from 'react'
+import ApplyDeleteButton from '@/components/apply-delete-btn';
+import EditDeleteJob from '@/components/delete-job'
+import JobApplyButton from '@/components/job-apply-btn';
+import { getUserFromCookies } from '@/helper';
+import prismaClient from '@/services/prisma';
 
 const Detail = async ({ params }) => {
-  const { id } = params;
+  const  id  =  params.id;
+  const user= await getUserFromCookies();
+  
+ 
 
-  const res = await fetch(`http://localhost:3000/api/job/${id}`);
-  const data = await res.json();
-  const job = data.data;
+    let userHasApplied=false
+   
+
+    const application=await prismaClient.application.findMany({
+      where:{
+        job_id:id,
+        user_id:user.id,
+      }
+    })
+  
+
+    if(application.length>0){
+  userHasApplied=true
+    }
+
+
+    const res = await fetch(`http:localhost:3000/api/job/${id}`);
+    const data = await res.json();
+    const job = data.data;
+  //  console.log(job)
+  
+
+ 
 
   return (
     <div className="min-h-screen flex justify-center items-start pt-12 px-4">
@@ -39,6 +65,7 @@ const Detail = async ({ params }) => {
       
         <div className="pt-6 border-t border-gray-200">
           <EditDeleteJob job={job} />
+           <ApplyDeleteButton  job={job} hasapplied={userHasApplied}  />
         </div>
       </div>
     </div>

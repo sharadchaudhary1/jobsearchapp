@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 export async function GET(req){
     const sp=req.nextUrl.searchParams;
     const query=sp.get('query')
-    console.log(query)
+   
 
     if(!query){
         return NextResponse.json({
@@ -16,7 +16,7 @@ export async function GET(req){
        
     try{
 
-        const sugg=await prismaclient.openings.findMany({
+        const sugg=await prismaClient.openings.findMany({
             where:{
                 title:{
                     contains:query,

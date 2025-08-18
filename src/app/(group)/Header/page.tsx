@@ -81,6 +81,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { UserContext } from '../layout';
 import Logout from '@/components/logout/logout';
 import Link from 'next/link';
+import Companies from '@/components/comapnies-btn';
 
 const Header = () => {
   const [input, setInput] = useState('');
@@ -93,6 +94,7 @@ const Header = () => {
     async function getSuggestion() {
       const res = await fetch(`http://localhost:3000/api/search/suggestion?query=${input}`);
       const data = await res.json();
+      console.log(data)
 
       if (data.success) {
         setSuggestion(data.suggestion);
@@ -127,7 +129,8 @@ const Header = () => {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Search jobs..."
             className="w-full px-4 py-2 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
-          />
+          />  
+    
        
           {suggestion.length > 0 && (
             <ul className="absolute bg-white shadow-md mt-1 rounded-md max-h-48 overflow-y-auto z-10 w-full">
@@ -138,7 +141,7 @@ const Header = () => {
               ))}
             </ul>
           )}
-        </form>
+         </form>
 
       
         <div className="flex items-center gap-3">
@@ -153,6 +156,8 @@ const Header = () => {
             <>
            
               <Logout />
+
+          
 
             
               {user.role === "Businessman" && (
@@ -177,6 +182,7 @@ const Header = () => {
             </>
           )}
         </div>
+                 <Companies/>
       </div>
     </header>
   );

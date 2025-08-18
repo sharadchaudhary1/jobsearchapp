@@ -7,48 +7,49 @@ import Link from 'next/link';
 
 const JobCard = ({ jobs }) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
-      {jobs.map((job, index) => (
-        <div
-          key={index}
-          className="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition duration-300 border border-gray-100"
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 p-4 sm:p-6">
+  {jobs.map((job) => (
+    <div
+      key={job.id}
+      className="relative flex flex-col bg-white rounded-3xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 group"
+    >
+      {/* Company badge */}
+      {job.company && (
+        <Link
+          href={`/company/${job.company.id}`}
+          className="absolute right-6 top-6 z-10"
         >
-       
-          <h3 className="text-xl font-semibold text-blue-700 mb-2 truncate">
-            {job.title}
-          </h3>
+          <span className="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full shadow-sm group-hover:bg-blue-200 transition">
+            {job.company.name}
+          </span>
+        </Link>
+      )}
 
-        
-         
-          <p className="text-gray-600 text-sm mb-3 line-clamp-3">{job.description}</p>
+      {/* Job Title */}
+      <h3 className="text-2xl font-bold text-blue-800 mb-2 truncate group-hover:text-blue-600 transition">
+        {job.title}
+      </h3>
 
-        
-          <div className="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-3">
-            <span className="bg-gray-100 px-2 py-1 rounded">{job.location}</span>
-            <span className="bg-gray-100 px-2 py-1 rounded">{job.job_type}</span>
-          </div>
+      {/* Description */}
+      <p className="text-gray-600 text-sm mb-4 line-clamp-3 min-h-[54px]">
+        {job.description}
+      </p>
 
-        
-          <div className="text-green-600 font-semibold mb-4">
-            ₹{job.salary?.toLocaleString?.() || job.salary}
-          </div>
+      {/* Tags */}
+      <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-4">
+        <span className="bg-gray-100 px-2 py-1 rounded-lg">{job.location}</span>
+        <span className="bg-green-50 text-green-700 px-2 py-1 rounded-lg">{job.job_type}</span>
+      </div>
 
-           <div className='flex justify-between'>
+      {/* Salary */}
+      <div className="text-lg font-bold text-green-600 mb-6">
+        ₹{job.salary?.toLocaleString?.() || job.salary}
+      </div>
 
-
-          <Details id={job.id} />
-
-             <Link href={`/company/${job.company.id}`}>
-            <div className="mb-3">
-              <p className="text-sm font-bold text-gray-700">{job?.company?.name}</p>
-         
-            </div>
-          </Link>
-
-            </div>
-        </div>
-      ))}
+      <Details id={job.id}/>
     </div>
+  ))}
+</div>
   );
 };
 
