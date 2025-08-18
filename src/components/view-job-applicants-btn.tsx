@@ -1,5 +1,8 @@
 //@ts-nocheck
 "use client"
+
+import { useRouter } from "next/navigation"
+
 // import { UserContext } from "@/app/(group)/layout"
 // import { useContext, useEffect } from "react"
 
@@ -36,10 +39,11 @@
 
 
 export function ViewJobApplicantsbtn({job}){
+    const router=useRouter()
+    console.log(job)
 
-     async function viewapplicants(){
-
-        const application =await fetch(`/api/view-applicants/`+job.id)
+      function viewapplicants(){
+        router.push(`/view-applicants/`+job.id)
 
      }
     return(

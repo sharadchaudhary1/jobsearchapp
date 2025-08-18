@@ -32,6 +32,7 @@ const Detail = async ({ params }) => {
     const data = await res.json();
     const job = data.data;
   //  console.log(job)
+  //  console.log(user)
   
 
  
@@ -65,6 +66,7 @@ const Detail = async ({ params }) => {
       
         <div className="pt-6 border-t border-gray-200">
           <EditDeleteJob job={job} />
+
            <ApplyDeleteButton  job={job} hasapplied={userHasApplied}  />
         </div>
       </div>
